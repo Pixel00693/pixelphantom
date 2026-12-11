@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PixelPhantom detailed project report: creative digital production and portfolio development system.">
+<title>PixelPhantom | Detailed Project Report</title>
+<style>
+:root{--bg:#f3f6fb;--surface:#fff;--ink:#142238;--muted:#63738a;--navy:#10172b;--navy2:#25204c;--purple:#7657f6;--violet:#a99aff;--line:#dfe5ef;--soft:#f0edff;--shadow:0 18px 50px #17213b0b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.72}a{color:var(--purple);text-underline-offset:3px}button{font:inherit}
+.shell{width:min(1160px,92%);margin-inline:auto}
+.topbar{position:sticky;top:0;z-index:30;background:#10172bf2;color:#f4f2ff;border-bottom:1px solid #ffffff18;backdrop-filter:blur(14px)}
+.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;color:white;text-decoration:none;font-weight:850;font-size:17px;letter-spacing:.2px}.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--purple),#c0b4ff);color:#11152c;font-weight:950}.brand em{font-style:normal;color:#b9adff}.nav ul{display:flex;align-items:center;gap:20px;list-style:none;margin:0;padding:0}.nav li a{font-size:12px;font-weight:750;color:#e6e4f8;text-decoration:none}.nav li a:hover{color:#b9adff}.menu{display:none;background:transparent;color:white;border:0;font-size:25px}
+.hero{color:#fff;background:radial-gradient(ellipse at 82% 12%,#8d74ff70,transparent 30%),radial-gradient(ellipse at 5% 100%,#4c35b455,transparent 32%),linear-gradient(125deg,#101326,#27204e 65%,#4c35a7);padding:76px 0 62px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:46px;align-items:center}.eyebrow,.section-label{font-size:10px;text-transform:uppercase;letter-spacing:2.3px;font-weight:900;color:#a99aff}h1{font-size:clamp(42px,6vw,76px);line-height:.99;letter-spacing:-2.5px;margin:17px 0 20px}.hero h1 span{color:#bcb0ff}.hero-copy{max-width:690px;color:#e2defc;font-size:17px;margin:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.chip{border:1px solid #ffffff35;border-radius:30px;padding:6px 11px;background:#ffffff0c;font-size:11px;color:#f0edff;font-weight:750}.hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:26px}.button{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:11px 16px;font-size:12px;font-weight:850;text-decoration:none;border:1px solid transparent}.button.primary{background:#b9adff;color:#17142d}.button.ghost{border-color:#ffffff50;color:white;background:#ffffff08}
+.hero-card{border:1px solid #ffffff2b;border-radius:23px;padding:22px;background:linear-gradient(145deg,#ffffff14,#ffffff04);box-shadow:0 30px 90px #0003}.hero-card-head{display:flex;justify-content:space-between;gap:12px;font-size:10px;font-weight:850;letter-spacing:1px;color:#e4deff}.visual{margin-top:17px;min-height:220px;border-radius:16px;padding:20px;position:relative;overflow:hidden;background:linear-gradient(145deg,#1a1b39,#30265e)}.orb{position:absolute;border-radius:50%;filter:blur(1px)}.orb.one{width:150px;height:150px;background:#8064f7aa;right:4%;top:4%}.orb.two{width:100px;height:100px;background:#b6a8ff80;left:10%;bottom:-10%}.visual-grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px);background-size:24px 24px}.visual-content{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;min-height:180px}.visual-content strong{font-size:25px;line-height:1.15;max-width:250px}.visual-content small{color:#d4ccff;font-size:11px}.visual-line{height:4px;width:78%;border-radius:5px;background:linear-gradient(90deg,#9d8aff,#ded8ff);margin-top:18px}.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.hero-stat{background:#ffffff0b;border:1px solid #ffffff14;border-radius:10px;padding:11px}.hero-stat b{display:block;font-size:17px;color:#fff}.hero-stat span{font-size:9px;color:#d1cafa}
+main{padding:34px 0 70px}.report-section{scroll-margin-top:88px;margin:0 auto 20px;width:min(1160px,92%);background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}.section-inner{padding:clamp(22px,4vw,42px)}.section-label{color:#7657f6;font-size:9px}h2{color:var(--navy);font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-.7px;margin:7px 0 22px}h3{font-size:19px;color:#392d7d;line-height:1.3;margin:27px 0 9px}h4{font-size:15px;color:#4d43a0;margin:22px 0 7px}p{margin:9px 0;color:#34445a}ul,ol{padding-left:23px;color:#34445a}li{margin:5px 0}.report-section> .section-inner > h2{padding-bottom:15px;border-bottom:1px solid var(--line)}.section-inner h3:first-child{margin-top:0}.meta-card{background:var(--soft);border:1px solid #e3dcff;border-radius:12px;padding:14px 17px;color:#372c6e}table{width:100%;border-collapse:collapse;margin:17px 0 22px;font-size:13px}th,td{border:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}th{background:#f0edff;color:#30275f;font-weight:850}tr:nth-child(even) td{background:#fbfaff}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin:16px 0}.table-wrap table{margin:0}blockquote{margin:18px 0;padding:14px 18px;border-left:4px solid var(--purple);background:var(--soft);border-radius:0 10px 10px 0}pre{white-space:pre-wrap;overflow:auto;background:#11172a;color:#e6e0ff;padding:18px;border-radius:12px;font:12px/1.7 Consolas,monospace}code{font-family:Consolas,monospace;background:#f0edff;padding:2px 5px;border-radius:4px}.toc-list{columns:2;column-gap:40px}.toc-list li{break-inside:avoid;padding:3px 0}.toc-list a{color:#4938b4;font-weight:650;text-decoration:none}.toc-list a:hover{text-decoration:underline}.featured{border-top:3px solid #a99aff}.featured .section-label{color:#7657f6}footer{background:#101326;color:#c9c4e9;text-align:center;padding:32px 15px;font-size:12px}footer strong{color:white}.backtop{position:fixed;right:18px;bottom:18px;width:43px;height:43px;border:0;border-radius:13px;background:#7657f6;color:white;font-size:20px;display:none;cursor:pointer;box-shadow:0 8px 22px #7657f644}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:30px}.hero-card{max-width:620px}.nav ul{gap:12px}.nav li a{font-size:11px}}
+@media(max-width:700px){.nav{min-height:64px}.menu{display:block}.nav ul{display:none;position:absolute;left:0;right:0;top:63px;padding:18px 4%;background:#10172b;flex-direction:column;align-items:flex-start;gap:15px}.nav ul.open{display:flex}.hero{padding:53px 0}.hero-grid{grid-template-columns:1fr}.hero h1{letter-spacing:-1.5px}.toc-list{columns:1}.report-section{width:94%;margin-bottom:13px}.section-inner{padding:22px 18px}table{min-width:580px}.table-wrap table{min-width:580px}}
+@media print{.topbar,.hero-actions,.backtop{display:none!important}body{background:#fff;font-size:10.5pt}.hero{padding:25px 0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.hero-grid{grid-template-columns:1fr}.hero-card{display:none}main{padding:0}.report-section{width:100%;box-shadow:none;border:0;border-radius:0;margin:0;break-inside:auto}.section-inner{padding:10px 0}h2,h3,h4{break-after:avoid}table,blockquote,pre{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="topbar"><nav class="nav shell"><a class="brand" href="#home"><span class="brand-mark">P</span><span>PixelPhantom <em>REPORT</em></span></a><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button><ul id="navlinks"><li><a href="#document-control-and-project-summary">Project overview</a></li><li><a href="#10-methodology">Methodology</a></li><li><a href="#9-system-architecture">Architecture</a></li><li><a href="#12-quality-evaluation-plan">Evaluation</a></li><li><a href="#18-project-schedule-and-deliverables">Schedule</a></li><li><a href="#references">References</a></li></ul></nav></div>
+<header class="hero" id="home"><div class="shell hero-grid"><div><div class="eyebrow">Detailed project report · Creative digital production</div><h1>PIXEL<br><span>PHANTOM</span></h1><p class="hero-copy">Creative Digital Production and Portfolio Development System. A structured workflow for creating, organising, reviewing and presenting digital creative work across 2D, 3D, motion and interface design.</p><div class="chips"><span class="chip">2D / 3D Production</span><span class="chip">Digital Content</span><span class="chip">UI / UX</span><span class="chip">Asset Management</span><span class="chip">Portfolio Development</span></div><div class="hero-actions"><a class="button primary" href="#document-control-and-project-summary">Explore report ↓</a><a class="button ghost" href="#10-methodology">View methodology</a></div></div><div class="hero-card"><div class="hero-card-head"><span>CREATIVE WORKFLOW</span><span>PROJECT OVERVIEW</span></div><div class="visual"><div class="orb one"></div><div class="orb two"></div><div class="visual-grid"></div><div class="visual-content"><small>IDEA → CREATE → REVIEW → PUBLISH</small><strong>A consistent identity.<br>A reusable workflow.</strong><div class="visual-line"></div><small>Digital art · Content · Interactive media</small></div></div><div class="hero-stats"><div class="hero-stat"><b>2D / 3D</b><span>Creative assets</span></div><div class="hero-stat"><b>01</b><span>Managed library</span></div><div class="hero-stat"><b>End-to-end</b><span>Production pipeline</span></div></div></div></div></header>
+<div class="shell" style="padding:20px 0 0"><div class="meta-card"><strong>Report status:</strong> Project plan and workflow design. Finished portfolio outputs, screenshots and measured review results should be added after production; this page does not claim they are already complete.</div></div>
+<main>
+<section class="report-section" id="declaration-of-originality"><div class="section-inner"><div class="section-label">PROJECT OVERVIEW</div><h2>Declaration of originality</h2><p>I confirm that this report is my own work and that all sources, tools, third-party assets and generative AI assistance used in its preparation have been acknowledged in accordance with the institution's academic integrity regulations.</p><p class="meta-card">Signed: [Add signature or typed name]  Date: [Add date]</p></div></section>
+<section class="report-section" id="acknowledgements"><div class="section-inner"><div class="section-label">PROJECT OVERVIEW</div><h2>Acknowledgements</h2><p>The author thanks Graham Ogunleye for academic guidance and [Add any host organisation, mentors or peers] for support during the industrial placement.</p></div></section>
+<section class="report-section featured" id="document-control-and-project-summary"><div class="section-inner"><div class="section-label">PROJECT OVERVIEW</div><h2>Document control and project summary</h2><table>
+<tr>
+<th>Item</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>Project title</td>
+<td>PixelPhantom – Creative Digital Production and Portfolio Development System</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td>Digital art, 2D/3D production, content creation, UI/UX design and interactive media</td>
+</tr>
+<tr>
+<td>Primary task</td>
+<td>Plan, produce, organise, review and publish a consistent body of creative work under a recognisable personal brand</td>
+</tr>
+<tr>
+<td>Proposed tools</td>
+<td>Blender, Maya, Photoshop, Illustrator, After Effects, Premiere, Figma, ArtStation, Behance</td>
+</tr>
+<tr>
+<td>Project status</td>
+<td>Project plan and workflow design</td>
+</tr>
+<tr>
+<td>Important boundary</td>
+<td>No finished portfolio, published assets, client work or measured review results are supplied in this document</td>
+</tr>
+</table></div></section>
+<section class="report-section featured" id="abstract"><div class="section-inner"><div class="section-label">PROJECT OVERVIEW</div><h2>Abstract</h2><p>Creative output is most valuable when it is consistent, reusable and presented professionally. PixelPhantom is a personal creative project that brings together 2D and 3D visual art, digital content creation and a structured production workflow. This report presents the design of a production pipeline covering project identity, concept development, asset creation, content production, asset organisation, portfolio publishing, interactive integration and review. The workflow uses Blender and Maya for 3D work, Photoshop and Illustrator for graphics, After Effects and Premiere for motion and video, and Figma for UI/UX and design-system work. Finished work is evaluated against defined criteria for visual consistency, technical quality, reusability and portfolio value before it is published through platforms such as ArtStation and Behance. The project also provides a foundation for game-engine integration, AR/VR experiences and generative AI tools as future extensions. Outputs, screenshots and review results must be added once production has been completed.</p><p class="meta-card">Keywords: Digital Art; 2D/3D Production; Content Creation; Design System; Portfolio Development; Creative Workflow; Real-time 3D; Interactive Media.</p></div></section>
+<section class="report-section" id="table-of-contents"><div class="section-inner"><div class="section-label">PROJECT OVERVIEW</div><h2>Table of contents</h2><ol class="toc-list"><li><a href="#1-introduction">1. Introduction</a></li><li><a href="#2-background-and-rationale">2. Background and rationale</a></li><li><a href="#3-problem-statement">3. Problem statement</a></li><li><a href="#4-aim-objectives-and-research-questions">4. Aim, objectives and research questions</a></li><li><a href="#5-scope-and-assumptions">5. Scope and assumptions</a></li><li><a href="#6-existing-and-proposed-approaches">6. Existing and proposed approaches</a></li><li><a href="#7-asset-requirements-and-metadata-dictionary">7. Asset requirements and metadata dictionary</a></li><li><a href="#8-functional-and-non-functional-requirements">8. Functional and non-functional requirements</a></li><li><a href="#9-system-architecture">9. System architecture</a></li><li><a href="#10-methodology">10. Methodology</a></li><li><a href="#11-candidate-tools-and-platforms">11. Candidate tools and platforms</a></li><li><a href="#12-quality-evaluation-plan">12. Quality evaluation plan</a></li><li><a href="#13-implementation-plan-and-sample-workflow">13. Implementation plan and sample workflow</a></li><li><a href="#14-portfolio-publishing-and-interactive-integration">14. Portfolio, publishing and interactive integration</a></li><li><a href="#15-testing-and-quality-assurance">15. Testing and quality assurance</a></li><li><a href="#16-copyright-ethics-and-responsible-use">16. Copyright, ethics and responsible use</a></li><li><a href="#17-risks-and-limitations">17. Risks and limitations</a></li><li><a href="#18-project-schedule-and-deliverables">18. Project schedule and deliverables</a></li><li><a href="#19-expected-outcomes">19. Expected outcomes</a></li><li><a href="#20-future-enhancements">20. Future enhancements</a></li><li><a href="#21-conclusion">21. Conclusion</a></li><li><a href="#references">References</a></li><li><a href="#appendix-a-personalization-checklist">Appendix A: Personalization checklist</a></li></ol></div></section>
+<section class="report-section" id="1-introduction"><div class="section-inner"><div class="section-label">REPORT SECTION 01</div><h2>1. Introduction</h2><p>Digital creative work spans many disciplines: illustration, 3D modelling, motion graphics, video editing, interface design and storytelling. Without a clear structure, such work can become inconsistent, difficult to reuse and hard to present as a coherent body of work. PixelPhantom addresses this by defining a repeatable workflow that moves an idea through concept, production, organisation, review and publication.</p><p>The project is meaningful only when its outputs, audiences and quality standards are clearly defined. A visual identity, a set of target platforms and explicit review criteria give the creative work direction and make it possible to judge progress honestly.</p></div></section>
+<section class="report-section" id="2-background-and-rationale"><div class="section-inner"><div class="section-label">REPORT SECTION 02</div><h2>2. Background and rationale</h2><p>Creative professionals rely on established production tools and publishing platforms. Individual tools are powerful, but value comes from how they are connected: a 3D asset modelled in Blender or Maya may be rendered for a still image, animated in After Effects, reused in a reel, and later integrated into a real-time environment. A structured workflow makes this reuse deliberate rather than accidental.</p><p>The academic and professional value of this project is the end-to-end process: defining a creative identity, producing assets with a consistent technical pipeline, managing them for reuse, reviewing quality and presenting selected work publicly. The portfolio platforms are the presentation layer; the quality of the underlying work and workflow determines the outcome.</p></div></section>
+<section class="report-section" id="3-problem-statement"><div class="section-inner"><div class="section-label">REPORT SECTION 03</div><h2>3. Problem statement</h2><p>Creative projects are often produced in isolation, using different styles, file structures and standards. This can lead to inconsistent branding, duplicated effort, assets that cannot be reused and portfolios that do not clearly represent the creator's strengths. The central problem addressed here is how to design a structured, reusable production workflow that produces a consistent personal creative identity across 2D, 3D, video and interface work, and how to evaluate whether finished work meets defined quality standards before publication.</p></div></section>
+<section class="report-section" id="4-aim-objectives-and-research-questions"><div class="section-inner"><div class="section-label">REPORT SECTION 04</div><h2>4. Aim, objectives and research questions</h2><h4>4.1 Aim</h4><p>To design and carry out a structured creative production workflow, under the PixelPhantom identity, that produces reusable 2D and 3D assets and digital content and presents selected work through professional portfolio channels.</p><h4>4.2 Objectives</h4><p>Define the PixelPhantom visual direction, brand voice and creative style.</p><p>Create 2D and 3D visual assets, concept art, illustration, branding and UI/UX visuals.</p><p>Produce pixel art, textures, real-time 3D content and other graphics.</p><p>Produce social media graphics, video edits, reels, motion graphics and animated shorts.</p><p>Use a structured workflow across Blender, Maya, Photoshop, Illustrator, After Effects, Premiere and Figma.</p><p>Organise finished assets so they can be reused across projects, publishing and interactive applications.</p><p>Build a portfolio on platforms such as ArtStation and Behance.</p><p>Support client work, commissions and asset-store publishing where appropriate.</p><p>Review work for visual consistency, technical quality, reusability and portfolio value.</p><p>Explore game-engine integration, interactive media, AR/VR and generative AI tools as future extensions.</p><h4>4.3 Research questions</h4><p>Can a defined visual identity be applied consistently across 2D, 3D, motion and interface work?</p><p>Does a structured asset-management approach measurably increase the reuse of assets across projects?</p><p>How well does finished work meet the defined review criteria before and after revision?</p><p>What is needed to move suitable assets from static content into real-time or game-engine environments?</p></div></section>
+<section class="report-section" id="5-scope-and-assumptions"><div class="section-inner"><div class="section-label">REPORT SECTION 05</div><h2>5. Scope and assumptions</h2><p>The primary scope is the creation, organisation and publication of personal creative work under the PixelPhantom identity. Client work, commissions and asset-store publishing are included only where appropriate and do not define the project's success.</p><p>In scope: identity definition, 2D/3D asset production, content production, UI/UX visuals, asset organisation, portfolio preparation and review.</p><p>Optional extensions: client commissions, asset-store publishing, game-engine integration, AR/VR experiences and generative AI tools.</p><p>Out of scope for the current phase: a full production studio, large-scale commercial releases and finished AR/VR applications.</p><p>Assumption: the visual direction and review criteria will be defined before large-scale production begins. No finished portfolio is bundled with this report.</p></div></section>
+<section class="report-section" id="6-existing-and-proposed-approaches"><div class="section-inner"><div class="section-label">REPORT SECTION 06</div><h2>6. Existing and proposed approaches</h2><h4>6.1 Existing approaches</h4><table>
+<tr>
+<th>Approach</th>
+<th>Strength</th>
+<th>Potential limitation</th>
+</tr>
+<tr>
+<td>Ad hoc project-by-project work</td>
+<td>Flexible and fast to start</td>
+<td>Inconsistent style; assets rarely reused</td>
+</tr>
+<tr>
+<td>Single-tool specialisation</td>
+<td>Deep expertise in one area</td>
+<td>Limited range; weaker cross-discipline output</td>
+</tr>
+<tr>
+<td>Template-based content</td>
+<td>Quick and consistent</td>
+<td>May feel generic and limit originality</td>
+</tr>
+<tr>
+<td>Structured creative pipeline</td>
+<td>Consistent, reusable and reviewable</td>
+<td>Needs planning, discipline and maintenance</td>
+</tr>
+</table><h4>6.2 Proposed system</h4><p>The proposed workflow defines a project identity, produces 2D and 3D assets, develops them into content, organises them in a reusable library, reviews them against set criteria and publishes selected work. Suitable assets can then be integrated into real-time or game-engine environments. Every published item should show its context, tools used and intended purpose.</p></div></section>
+<section class="report-section" id="7-asset-requirements-and-metadata-dictionary"><div class="section-inner"><div class="section-label">REPORT SECTION 07</div><h2>7. Asset requirements and metadata dictionary</h2><p>Asset organisation is a key project decision and should be defined before large-scale production. Each asset should be stored with enough information to find, reuse, publish and credit it correctly. Source files, exports and references should be kept separate, and an untouched original of each source file should be retained.</p><table>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Purpose and notes</th>
+</tr>
+<tr>
+<td>asset_id</td>
+<td>Text/ID</td>
+<td>Unique identifier used in file names and records.</td>
+</tr>
+<tr>
+<td>title</td>
+<td>Text</td>
+<td>Human-readable name of the asset or project.</td>
+</tr>
+<tr>
+<td>asset_type</td>
+<td>Category</td>
+<td>2D illustration, 3D model, texture, pixel art, UI component, motion clip, video, etc.</td>
+</tr>
+<tr>
+<td>source_tool</td>
+<td>Category</td>
+<td>Blender, Maya, Photoshop, Illustrator, After Effects, Premiere or Figma.</td>
+</tr>
+<tr>
+<td>source_file / export_file</td>
+<td>File path</td>
+<td>Editable source and final exported formats.</td>
+</tr>
+<tr>
+<td>resolution / format</td>
+<td>Text</td>
+<td>Dimensions, frame rate, polygon count or file format as relevant.</td>
+</tr>
+<tr>
+<td>status</td>
+<td>Category</td>
+<td>Concept, in progress, review, approved, published.</td>
+</tr>
+<tr>
+<td>reuse_potential</td>
+<td>Category</td>
+<td>Content, client work, asset store, real-time or interactive use.</td>
+</tr>
+<tr>
+<td>licence / rights</td>
+<td>Text</td>
+<td>Ownership, third-party resources used and permitted use.</td>
+</tr>
+<tr>
+<td>published_platform</td>
+<td>Category optional</td>
+<td>ArtStation, Behance, social platforms or asset store.</td>
+</tr>
+</table><h4>7.1 Asset quality checks</h4><p>Confirm file naming, folder location and version number follow the convention.</p><p>Check resolution, colour profile and export settings against the intended use.</p><p>For 3D assets, check scale, topology, textures and materials.</p><p>Confirm that any third-party reference, font, brush or asset has a clear licence.</p><p>Retain editable source files and record the tools and versions used.</p></div></section>
+<section class="report-section" id="8-functional-and-non-functional-requirements"><div class="section-inner"><div class="section-label">REPORT SECTION 08</div><h2>8. Functional and non-functional requirements</h2><h4>8.1 Functional requirements</h4><p>Define and document the PixelPhantom visual identity and brand voice.</p><p>Produce 2D and 3D assets and digital content using the defined tool workflow.</p><p>Maintain a Figma-based design system for UI/UX visuals and reusable components.</p><p>Store assets in an organised, searchable library with metadata.</p><p>Review each item against the defined criteria before publication.</p><p>Prepare selected projects for ArtStation, Behance and other channels.</p><p>Prepare suitable assets for real-time and game-engine use.</p><h4>8.2 Non-functional requirements</h4><p>Consistency: work should follow the defined visual identity.</p><p>Quality: exports should meet the technical standards of their target platform.</p><p>Reusability: assets should be organised, named and documented for future use.</p><p>Maintainability: source files and design-system components should be easy to update.</p><p>Reproducibility: key production steps and tool settings should be recorded.</p><p>Accessibility: interface designs should consider contrast, readability and legibility.</p><p>Transparency: credit tools, references and any AI-assisted elements honestly.</p></div></section>
+<section class="report-section" id="9-system-architecture"><div class="section-inner"><div class="section-label">REPORT SECTION 09</div><h2>9. System architecture</h2><p>A modular architecture separates creative inputs, production, organisation and publishing so that each stage can be improved independently. Production outputs flow into a managed asset library, from which content, portfolio pieces and interactive builds are drawn.</p><table>
+<tr>
+<th>Layer</th>
+<th>Responsibilities</th>
+<th>Example implementation</th>
+</tr>
+<tr>
+<td>Creative inputs</td>
+<td>Ideas, concepts, visual references, briefs and storytelling direction</td>
+<td>Mood boards, sketches, written briefs</td>
+</tr>
+<tr>
+<td>2D / 3D production</td>
+<td>Artwork, models, assets, illustrations, textures and rendered visuals</td>
+<td>Blender, Maya, Photoshop, Illustrator</td>
+</tr>
+<tr>
+<td>Content production</td>
+<td>Graphics, reels, motion graphics, animated shorts and other digital content</td>
+<td>After Effects, Premiere</td>
+</tr>
+<tr>
+<td>Design system</td>
+<td>UI/UX visuals and reusable design components</td>
+<td>Figma</td>
+</tr>
+<tr>
+<td>Asset management</td>
+<td>Organised reusable assets for projects, publishing and integration</td>
+<td>Structured folders, naming rules, metadata record</td>
+</tr>
+<tr>
+<td>Portfolio and publishing</td>
+<td>Selected work presented to audiences and clients</td>
+<td>ArtStation, Behance, social platforms, asset stores</td>
+</tr>
+<tr>
+<td>Interactive layer</td>
+<td>Real-time rendering, game-engine integration and interactive media</td>
+<td>Real-time 3D rendering, game engine</td>
+</tr>
+<tr>
+<td>Future expansion</td>
+<td>AR/VR experiences and broader creative studio activity</td>
+<td>Extended pipelines and tools</td>
+</tr>
+</table></div></section>
+<section class="report-section" id="10-methodology"><div class="section-inner"><div class="section-label">REPORT SECTION 10</div><h2>10. Methodology</h2><h4>10.1 Define the project identity</h4><p>Specify the visual direction, brand voice, colour and typography approach, and the audiences the work is intended for. The identity guides every later decision and provides the standard against which consistency is reviewed.</p><h4>10.2 Concept and reference development</h4><p>Gather references, define briefs and develop concepts, illustrations or design directions. Record the idea, inspiration and intended output for each new piece so that its purpose is clear.</p><h4>10.3 Asset production</h4><p>Create 2D and 3D assets, including illustrations, logos, UI/UX visuals, pixel art, textures and models. Use the defined tool for each task: Blender or Maya for 3D, Photoshop and Illustrator for graphics, Figma for interface work.</p><h4>10.4 Content production</h4><p>Develop assets into social media graphics, video edits, reels, motion graphics and animated shorts, supported by copywriting and storytelling. Use After Effects and Premiere for motion and video.</p><h4>10.5 Asset organisation</h4><p>Save finished and reusable assets in the managed library with consistent names, versions and metadata, so they can be reused across projects, portfolio work and future interactive applications.</p><h4>10.6 Review and evaluation</h4><p>Review each piece against the criteria in Section 12 before publishing or integrating it into another project. Record the outcome and any revisions made.</p><h4>10.7 Publishing and integration</h4><p>Prepare selected work for ArtStation and Behance with clear presentation, context and credits. Where appropriate, connect suitable assets to real-time 3D rendering and game-engine environments.</p></div></section>
+<section class="report-section" id="11-candidate-tools-and-platforms"><div class="section-inner"><div class="section-label">REPORT SECTION 11</div><h2>11. Candidate tools and platforms</h2><table>
+<tr>
+<th>Area</th>
+<th>Technology / platform</th>
+<th>Role in the project</th>
+</tr>
+<tr>
+<td>3D modelling and rendering</td>
+<td>Blender / Maya</td>
+<td>Models, scenes, textures and rendered visuals</td>
+</tr>
+<tr>
+<td>Image editing and illustration</td>
+<td>Photoshop / Illustrator</td>
+<td>Concept art, illustration, branding, raster and vector graphics</td>
+</tr>
+<tr>
+<td>Motion graphics and video</td>
+<td>After Effects / Premiere</td>
+<td>Motion graphics, reels, animated shorts and video edits</td>
+</tr>
+<tr>
+<td>UI/UX and design systems</td>
+<td>Figma</td>
+<td>Interface visuals and reusable components</td>
+</tr>
+<tr>
+<td>Real-time visualisation</td>
+<td>Real-time 3D rendering</td>
+<td>Interactive previews of 3D assets</td>
+</tr>
+<tr>
+<td>Interactive integration</td>
+<td>Game engine integration</td>
+<td>Interactive media and real-time scenes</td>
+</tr>
+<tr>
+<td>AI-assisted creation</td>
+<td>Generative AI tools</td>
+<td>Optional ideation and exploration, clearly credited</td>
+</tr>
+<tr>
+<td>Portfolio</td>
+<td>ArtStation / Behance</td>
+<td>Public presentation of selected work</td>
+</tr>
+</table><p>Tool choice should follow the task. A more complex tool or technique should be adopted only when it clearly improves the result, not by assumption.</p></div></section>
+<section class="report-section" id="12-quality-evaluation-plan"><div class="section-inner"><div class="section-label">REPORT SECTION 12</div><h2>12. Quality evaluation plan</h2><h4>12.1 Review criteria</h4><table>
+<tr>
+<th>Criterion</th>
+<th>Interpretation</th>
+<th>Example evidence</th>
+</tr>
+<tr>
+<td>Visual consistency</td>
+<td>Fit with the PixelPhantom identity, palette, style and brand voice</td>
+<td>Side-by-side comparison with the style guide</td>
+</tr>
+<tr>
+<td>Technical quality</td>
+<td>Correct resolution, clean topology, texture quality, render settings and export format</td>
+<td>Technical checklist per asset</td>
+</tr>
+<tr>
+<td>Reusability</td>
+<td>Organised, documented and easy to reuse in other projects</td>
+<td>Complete metadata and library placement</td>
+</tr>
+<tr>
+<td>Portfolio value</td>
+<td>Strength of the piece as public work and clarity of presentation</td>
+<td>Self-review and feedback from supervisor or peers</td>
+</tr>
+</table><p>A simple rating scale (for example 1–5 per criterion) can be used, provided the scale is defined in advance. No measured review scores are reported in this document because no finished work has yet been reviewed. Do not claim results that have not been recorded.</p><h4>12.2 Review analysis</h4><p>Compare ratings across asset types (2D, 3D, motion, UI).</p><p>Identify recurring weaknesses and record changes to the workflow.</p><p>Track how many assets are reused in later projects.</p><p>Collect feedback from supervisors, peers or audiences where available and report its limitations.</p></div></section>
+<section class="report-section" id="13-implementation-plan-and-sample-workflow"><div class="section-inner"><div class="section-label">REPORT SECTION 13</div><h2>13. Implementation plan and sample workflow</h2><p>The following is a starting template and should be adapted to the real production setup.</p><h4>13.1 Sample folder structure</h4><p>PixelPhantom/<br/>  00_Identity/        style guide, logo, palette, brand voice<br/>  01_References/      mood boards, briefs, inspiration<br/>  02_2D/              illustrations, pixel art, UI visuals<br/>  03_3D/              models, textures, scenes, renders<br/>  04_Content/         graphics, reels, motion, animated shorts<br/>  05_DesignSystem/    Figma exports, component notes<br/>  06_Library/         approved reusable assets + metadata<br/>  07_Portfolio/       publish-ready presentations<br/>  08_Interactive/     real-time and game-engine builds<br/>  09_Reviews/         review notes and revision log</p><h4>13.2 Sample naming convention</h4><p>PP_[type]_[title]_[version] – for example PP_3D_CharacterRig_v02. Use consistent version numbers and keep editable source files alongside exports.</p><h4>13.3 Implementation stages</h4><table>
+<tr>
+<th>Stage</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>1. Project identity</td>
+<td>Define the visual direction, personal brand voice and creative style.</td>
+</tr>
+<tr>
+<td>2. Visual art and graphics</td>
+<td>Create 2D and 3D assets, concept art, illustrations, logos, UI/UX visuals, pixel art and textures.</td>
+</tr>
+<tr>
+<td>3. Content creation</td>
+<td>Develop assets into social graphics, video edits, reels, motion graphics and animated shorts.</td>
+</tr>
+<tr>
+<td>4. Technical workflow</td>
+<td>Apply Blender/Maya, Photoshop/Illustrator, After Effects/Premiere and Figma consistently.</td>
+</tr>
+<tr>
+<td>5. Asset organisation</td>
+<td>Organise reusable assets for projects, content, portfolio and future interactive use.</td>
+</tr>
+<tr>
+<td>6. Portfolio and publishing</td>
+<td>Prepare selected work for ArtStation and Behance; support commissions and asset-store publishing where suitable.</td>
+</tr>
+<tr>
+<td>7. Interactive integration</td>
+<td>Connect suitable assets to real-time 3D and game-engine environments.</td>
+</tr>
+<tr>
+<td>8. Future expansion</td>
+<td>Explore interactive media, AR/VR, generative AI tools and a broader studio concept.</td>
+</tr>
+<tr>
+<td>9. Review and evaluation</td>
+<td>Review consistency, technical quality, reusability and portfolio value.</td>
+</tr>
+</table><h4>13.4 Workflow logic</h4><table>
+<tr>
+<th>Project condition</th>
+<th>Expected project response</th>
+</tr>
+<tr>
+<td>New visual concept</td>
+<td>Create a concept, illustration or design direction.</td>
+</tr>
+<tr>
+<td>2D / 3D asset completed</td>
+<td>Prepare the asset for rendering, content creation or reuse.</td>
+</tr>
+<tr>
+<td>Video or motion content completed</td>
+<td>Prepare a reel, short or motion-graphics output.</td>
+</tr>
+<tr>
+<td>UI / UX visual completed</td>
+<td>Add the work to the Figma-based design system or interface concept.</td>
+</tr>
+<tr>
+<td>Portfolio-ready project</td>
+<td>Publish a selected presentation on ArtStation or Behance.</td>
+</tr>
+<tr>
+<td>Reusable asset</td>
+<td>Prepare for future projects, client work or asset-store publishing.</td>
+</tr>
+<tr>
+<td>Interactive-ready asset</td>
+<td>Integrate into real-time or game-engine workflows.</td>
+</tr>
+</table><p>Important note: the folder structure and naming rules are examples. Adjust them to match your actual tools, project size and publishing needs.</p></div></section>
+<section class="report-section" id="14-portfolio-publishing-and-interactive-integration"><div class="section-inner"><div class="section-label">REPORT SECTION 14</div><h2>14. Portfolio, publishing and interactive integration</h2><h4>14.1 Portfolio responsibilities</h4><p>Present each project with a clear title, purpose, tools used and short description.</p><p>Show process material (sketches, wireframes, breakdowns) where it strengthens the work.</p><p>Keep presentation style consistent with the PixelPhantom identity.</p><p>Display only work that has passed review.</p><p>Credit collaborators, references and any AI-assisted elements honestly.</p><h4>14.2 Connecting to real-time and interactive environments</h4><p>To move beyond static content, suitable assets should be prepared for real-time use: optimised geometry, correct scale and pivots, efficient textures and clean exports. These can then be imported into a game engine or real-time renderer to create interactive scenes. This stage should begin only once the core production workflow is stable.</p><h4>14.3 Project boundary</h4><p>Interactive integration, AR/VR and generative AI tools are future extensions, not completed components of the current phase. They must not be presented as finished until they have been built and tested.</p></div></section>
+<section class="report-section" id="15-testing-and-quality-assurance"><div class="section-inner"><div class="section-label">REPORT SECTION 15</div><h2>15. Testing and quality assurance</h2><table>
+<tr>
+<th>Test area</th>
+<th>Example checks</th>
+<th>Evidence to retain</th>
+</tr>
+<tr>
+<td>Identity consistency</td>
+<td>Palette, typography and style match the style guide</td>
+<td>Style-guide comparison</td>
+</tr>
+<tr>
+<td>Technical output</td>
+<td>Resolution, topology, textures, render and export settings</td>
+<td>Technical checklist</td>
+</tr>
+<tr>
+<td>Asset organisation</td>
+<td>Correct naming, versioning and metadata</td>
+<td>Library audit</td>
+</tr>
+<tr>
+<td>Design system</td>
+<td>Components are reusable and consistent in Figma</td>
+<td>Component library screenshots</td>
+</tr>
+<tr>
+<td>Publishing</td>
+<td>Presentation layout, links and image quality on target platforms</td>
+<td>Screenshots and publish checklist</td>
+</tr>
+<tr>
+<td>Interactive readiness</td>
+<td>Assets import and render correctly in a real-time environment</td>
+<td>Test scene captures</td>
+</tr>
+<tr>
+<td>Reproducibility</td>
+<td>Source files, tool versions and key settings recorded</td>
+<td>Production notes</td>
+</tr>
+</table></div></section>
+<section class="report-section" id="16-copyright-ethics-and-responsible-use"><div class="section-inner"><div class="section-label">REPORT SECTION 16</div><h2>16. Copyright, ethics and responsible use</h2><p>Creative work depends on respecting the rights of others. Use only references, fonts, brushes, textures and assets that are properly licensed or created by the author, and record their sources. Where client work or commissions are undertaken, agree ownership and usage terms in advance. Generative AI tools, if used, should be used transparently, with attention to the training data, licence and platform rules, and any AI-assisted contribution should be disclosed. Avoid imitating another artist's distinctive work. Publish work only when permission has been given for any real people, brands or clients depicted.</p></div></section>
+<section class="report-section" id="17-risks-and-limitations"><div class="section-inner"><div class="section-label">REPORT SECTION 17</div><h2>17. Risks and limitations</h2><table>
+<tr>
+<th>Risk</th>
+<th>Potential effect</th>
+<th>Mitigation</th>
+</tr>
+<tr>
+<td>Scope too broad</td>
+<td>Too many disciplines reduce depth and quality</td>
+<td>Prioritise core outputs; treat extensions as optional</td>
+</tr>
+<tr>
+<td>Inconsistent style</td>
+<td>Weak personal brand and fragmented portfolio</td>
+<td>Define a style guide and review against it</td>
+</tr>
+<tr>
+<td>Tool workload and learning curve</td>
+<td>Delays across several complex applications</td>
+<td>Plan time per tool and focus on essential skills</td>
+</tr>
+<tr>
+<td>Poor asset organisation</td>
+<td>Assets are lost or cannot be reused</td>
+<td>Use naming rules, metadata and regular library audits</td>
+</tr>
+<tr>
+<td>Copyright or licensing problems</td>
+<td>Legal and reputational harm</td>
+<td>Track sources and licences; avoid unlicensed material</td>
+</tr>
+<tr>
+<td>Overclaiming outcomes</td>
+<td>Plans presented as completed work</td>
+<td>Label future extensions clearly; publish only finished work</td>
+</tr>
+<tr>
+<td>Hardware or time limits</td>
+<td>Rendering and production take longer than planned</td>
+<td>Optimise scenes, plan render time and keep schedules realistic</td>
+</tr>
+</table></div></section>
+<section class="report-section" id="18-project-schedule-and-deliverables"><div class="section-inner"><div class="section-label">REPORT SECTION 18</div><h2>18. Project schedule and deliverables</h2><table>
+<tr>
+<th>Period</th>
+<th>Activity</th>
+<th>Deliverable</th>
+</tr>
+<tr>
+<td>Week 1</td>
+<td>Define identity, style and goals</td>
+<td>Style guide and project specification</td>
+</tr>
+<tr>
+<td>Week 2</td>
+<td>Concept development and 2D asset creation</td>
+<td>Concept art, illustrations and first assets</td>
+</tr>
+<tr>
+<td>Week 3</td>
+<td>3D asset production and texturing</td>
+<td>Initial 3D models and renders</td>
+</tr>
+<tr>
+<td>Week 4</td>
+<td>Content production (graphics, reels, motion)</td>
+<td>Social graphics, reel and motion pieces</td>
+</tr>
+<tr>
+<td>Week 5</td>
+<td>Asset organisation, design system and portfolio preparation</td>
+<td>Organised library, Figma components and draft portfolio</td>
+</tr>
+<tr>
+<td>Week 6</td>
+<td>Review, publishing and documentation</td>
+<td>Reviewed work, published portfolio items and final report</td>
+</tr>
+</table><p>Adjust the periods to match the placement timeline.</p></div></section>
+<section class="report-section" id="19-expected-outcomes"><div class="section-inner"><div class="section-label">REPORT SECTION 19</div><h2>19. Expected outcomes</h2><p>The expected outcome is a documented, repeatable creative workflow, a consistent PixelPhantom identity, a growing portfolio of 2D and 3D assets, graphics, video and motion work, and an organised library that supports reuse. The project also provides a foundation for interactive media, game-engine integration, AR/VR experiences and wider creative studio development. The quality of the final work cannot be guaranteed in advance; the final report must use real outputs and recorded review results. The project should be considered successful only if the work meets the stated review criteria and shows value beyond ad hoc production.</p></div></section>
+<section class="report-section" id="20-future-enhancements"><div class="section-inner"><div class="section-label">REPORT SECTION 20</div><h2>20. Future enhancements</h2><p>Integrate assets into game engines and build interactive scenes.</p><p>Develop AR/VR experiences from suitable 3D assets.</p><p>Evaluate generative AI tools for ideation, with transparent credit.</p><p>Expand asset-store publishing with documented licences and packaging.</p><p>Develop client work and commissions into a broader creative studio concept.</p><p>Build a personal website to present the portfolio and brand.</p><p>Collect audience feedback and analytics to guide future content.</p></div></section>
+<section class="report-section" id="21-conclusion"><div class="section-inner"><div class="section-label">REPORT SECTION 21</div><h2>21. Conclusion</h2><p>This report defines a practical approach to building the PixelPhantom creative platform. The outcome depends on a clearly defined identity, a consistent technical workflow, well-organised reusable assets, honest review and professional presentation. Finished work should be assessed against defined criteria and published only when it meets them. The portfolio platforms present the work, while the workflow behind it determines its quality. The next essential steps are to finalise the visual identity, produce and organise the first set of assets, review them, and publish the strongest pieces.</p></div></section>
+<section class="report-section" id="references"><div class="section-inner"><div class="section-label">REPORT SECTION 22</div><h2>References</h2><p>Adobe (n.d.) Adobe Help Centre: Photoshop, Illustrator, After Effects and Premiere. Available at: https://helpx.adobe.com/ (Accessed: 13 October 2026).</p><p>ArtStation (n.d.) ArtStation. Available at: https://www.artstation.com/ (Accessed: 13 October 2026).</p><p>Autodesk (n.d.) Maya. Available at: https://www.autodesk.com/products/maya/ (Accessed: 13 October 2026).</p><p>Behance (n.d.) Behance. Available at: https://www.behance.net/ (Accessed: 13 October 2026).</p><p>Blender Foundation (n.d.) Blender Documentation. Available at: https://docs.blender.org/ (Accessed: 13 October 2026).</p><p>Figma (n.d.) Figma Help Centre. Available at: https://help.figma.com/ (Accessed: 13 October 2026).</p><p>[Add peer-reviewed or scholarly sources on creative workflows, digital portfolios, design systems or real-time 3D, and format all entries in the institution's required referencing style.]</p></div></section>
+<section class="report-section" id="appendix-a-personalization-checklist"><div class="section-inner"><div class="section-label">REPORT SECTION 23</div><h2>Appendix A: Personalization checklist</h2><p>Complete the cover page: module, institution, supervisor, submission date and word count.</p><p>Complete the declaration of originality and acknowledgements.</p><p>Add the final PixelPhantom style guide, logo and palette.</p><p>Replace the sample folder names and naming rules with your actual structure.</p><p>Add genuine screenshots, renders, Figma views and portfolio links, each with a numbered caption.</p><p>Record real review ratings, revisions and feedback, and state the rating scale used.</p><p>Explain any deviation from the proposed workflow.</p><p>Cite all external references, assets, tools and AI services used, in the required referencing style.</p><p>Add scholarly sources to support the rationale, methodology and evaluation criteria.</p></div></section>
+</main>
+<footer><strong>PixelPhantom</strong> · Detailed Project Report · Responsive HTML/CSS edition</footer>
+<button class="backtop" id="backtop" aria-label="Back to top">↑</button>
+<script>
+const menu=document.getElementById('menu'), links=document.getElementById('navlinks');
+menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
+const backtop=document.getElementById('backtop');
+window.addEventListener('scroll',()=>{backtop.style.display=window.scrollY>500?'block':'none';});
+backtop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
